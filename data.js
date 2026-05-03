@@ -59,7 +59,7 @@
       overview: '网络把多卡、多机、多数据中心组成一台巨型计算机。训练侧看低延迟、低丢包、集合通信效率；推理侧看吞吐、东西向流量隔离、KV Cache和RAG存储访问。',
       nodes: [
         { key: 'l3-optics', icon: '🔆', name: '800G/1.6T 光模块', sub: 'Optical Transceiver', badge: 'red' },
-        { key: 'l3-laser', icon: '🔬', name: 'EML/硅光/CPO/LPO', sub: 'Photonics Engine', badge: 'red' },
+        { key: 'l3-laser', icon: '🔬', name: '光芯片 / EML / 硅光', sub: 'InP · Silicon Photonics · TFLN', badge: 'red' },
         { key: 'l3-fiber', icon: '🌐', name: '光纤光缆 / 连接器', sub: 'Fiber · MPO · DCI', badge: 'green' },
         { key: 'l3-switch', icon: '🧠', name: '交换芯片 / SerDes', sub: 'Switch ASIC · PAM4', badge: 'red' },
         { key: 'l3-fabric', icon: '🔀', name: 'IB / RoCE / NVLink', sub: 'GPU Fabric · RDMA', badge: 'red' },
@@ -1061,10 +1061,10 @@
       ]
     },
     'l3-laser': {
-      title: '光芯片 / 硅光芯片深度拆解',
-      subtitle: '从电光转换、片上波导、调制器、探测器到EML路线与硅光路线的完整技术拆解',
-      scope: '产业定位：光通信产业链 → 光模块 → 光芯片/硅光PIC/激光器/探测器，是光模块BOM中技术壁垒最高的上游核心器件之一。',
-      thesis: '光芯片是光模块中技术壁垒最高的环节之一，本质任务是完成电信号和光信号的相互转换。AI集群把端口速率推向800G/1.6T/3.2T，传统EML路线在功耗、尺寸和可扩展性上承压，硅光路线因此具备长期潜力；但硅不能发光，外置CW光源、耦合封装、温控和高速电接口会成为新增瓶颈。',
+      title: '光芯片路线深度拆解',
+      subtitle: '从光源、调制器、探测器、片上光路到InP、EML、硅光与薄膜铌酸锂的完整关系图',
+      scope: '产业定位：光通信产业链 → 光模块 → 光芯片/激光器/调制器/探测器，是光模块BOM中技术壁垒最高的上游核心器件之一；要与系统级光互连方案如可插拔、LPO、CPO和电互连分开理解。',
+      thesis: '光芯片的核心不是“一个统一器件”，而是一组并行功能块：光源、调制器、探测器、无源光路、热调控和电接口。EML代表InP有源集成路线，硅光代表高密度PIC路线，薄膜铌酸锂代表高性能调制平台；三者既竞争又互补，而InP常常仍是硅光和部分新路线所依赖的外置光源基础。',
       color: layerColors[3],
       width: 2700,
       height: 1700,
