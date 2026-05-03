@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="refresh" content="0; url=index.html">
+<title>AI全产业链图谱 2026</title>
+<script>window.location.replace('index.html');</script>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #040810;
+  --bg-secondary: #080f1a;
+  --bg-card: #0a1628;
+  --bg-card-hover: #0f1e35;
+  --cyan: #00d4ff;
+  --cyan-dim: #0099bb;
+  --cyan-glow: rgba(0, 212, 255, 0.15);
+  --orange: #ff6b35;
+  --orange-dim: #cc4a1a;
+  --green: #00ff88;
+  --green-dim: #00bb66;
+  --yellow: #ffd700;
+  --red: #ff3355;
+  --purple: #9d4edd;
+  --text-primary: #e8f4ff;
+  --text-secondary: #8ab4d4;
+  --text-muted: #456080;
+  --border: rgba(0, 212, 255, 0.15);
+  --border-bright: rgba(0, 212, 255, 0.4);
+
+  /* Layer colors */
+  --l1: #ff6b35;
+  --l2: #ff9f1c;
+  --l3: #00d4ff;
+  --l4: #9d4edd;
+  --l5: #ff3355;
+  --l6: #00ff88;
+  --l7: #ffd700;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Noto Sans SC', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Blueprint grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── HEADER ─── */
+.header {
+  position: relative;
+  z-index: 10;
+  padding: 32px 40px 24px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(0,212,255,0.04) 0%, transparent 100%);
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+.header-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.header-title span {
+  color: var(--cyan);
+}
+
+.header-subtitle {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.header-stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: right;
+}
+
+.stat-value {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cyan);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  font-family: 'Share Tech Mono', monospace;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ─── CONTROLS ─── */
+.controls {
+  position: relative;
+  z-index: 10;
+  padding: 16px 40px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,15,26,0.6);
+}
+
+.ctrl-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  margin-right: 4px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 5px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-glow);
+  box-shadow: 0 0 12px rgba(0,212,255,0.1);
+}
+
+.search-wrap {
+  margin-left: auto;
+  position: relative;
+}
+
+.search-input {
+  background: rgba(0,212,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 5px 12px 5px 30px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  width: 200px;
+  border-radius: 2px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--cyan);
+  background: var(--cyan-glow);
+  width: 260px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ─── MAIN LAYOUT ─── */
+.main-layout {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  gap: 0;
+  min-height: calc(100vh - 160px);
+}
+
+/* ─── CHAIN CANVAS ─── */
+.chain-canvas {
+  flex: 1;
+  padding: 32px 40px;
+  overflow-y: auto;
+}
+
+/* ─── LAYER ─── */
+.layer-block {
+  margin-bottom: 12px;
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.layer-block:nth-child(1) { animation-delay: 0.05s; }
+.layer-block:nth-child(2) { animation-delay: 0.1s; }
+.layer-block:nth-child(3) { animation-delay: 0.15s; }
+.layer-block:nth-child(4) { animation-delay: 0.2s; }
+.layer-block:nth-child(5) { animation-delay: 0.25s; }
+.layer-block:nth-child(6) { animation-delay: 0.3s; }
+.layer-block:nth-child(7) { animation-delay: 0.35s; }
+
+.layer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: 3px 3px 0 0;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.layer-header:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+.layer-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+
+.layer-title-wrap {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.layer-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.layer-en {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  opacity: 0.5;
+  letter-spacing: 1px;
+}
+
+.layer-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.layer-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tag-hot { background: rgba(255,51,85,0.15); color: var(--red); border: 1px solid rgba(255,51,85,0.3); }
+.tag-new { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.25); }
+.tag-risk { background: rgba(255,107,53,0.12); color: var(--orange); border: 1px solid rgba(255,107,53,0.3); }
+.tag-watch { background: rgba(157,78,221,0.12); color: var(--purple); border: 1px solid rgba(157,78,221,0.3); }
+
+.layer-chevron {
+  font-size: 12px;
+  transition: transform 0.2s;
+  color: var(--text-muted);
+}
+
+.layer-chevron.open { transform: rotate(90deg); }
+
+/* ─── NODES ROW ─── */
+.layer-body {
+  padding: 0 12px 12px;
+  border-left: 2px solid;
+  margin-left: 26px;
+}
+
+.nodes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0 8px;
+}
+
+.node {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 130px;
+  max-width: 220px;
+}
+
+.node:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.node.selected {
+  box-shadow: 0 0 0 1px currentColor, 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.node.highlighted {
+  background: rgba(0,212,255,0.07);
+  border-color: var(--cyan);
+}
+
+.node.dimmed {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.node-icon {
+  font-size: 16px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.node-name {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.node-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  letter-spacing: 0.5px;
+}
+
+.node-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.badge-red { background: var(--red); box-shadow: 0 0 6px var(--red); }
+.badge-yellow { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
+.badge-green { background: var(--green); box-shadow: 0 0 6px var(--green); }
+
+/* ─── UPSTREAM / DOWNSTREAM STRIP ─── */
+.ud-strip {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.ud-divider {
+  background: var(--border);
+}
+
+.ud-col {
+  padding: 12px 14px;
+}
+
+.ud-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ud-up .ud-label { color: var(--orange); }
+.ud-down .ud-label { color: var(--green); }
+
+.ud-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ud-item {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+}
+
+/* ─── BOTTLENECK BAR ─── */
+.bottleneck-bar {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: rgba(255,51,85,0.06);
+  border: 1px solid rgba(255,51,85,0.2);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.bottleneck-bar .bn-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--red);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+/* ─── DETAIL PANEL ─── */
+.detail-panel {
+  width: 360px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  background: var(--bg-secondary);
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 160px);
+  overflow-y: auto;
+  transition: transform 0.3s;
+}
+
+.detail-panel.hidden {
+  transform: translateX(100%);
+  width: 0;
+  overflow: hidden;
+}
+
+.panel-inner {
+  padding: 24px;
+}
+
+.panel-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.panel-close:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.panel-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.panel-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.panel-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.panel-section {
+  margin-bottom: 16px;
+}
+
+.panel-section-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.panel-chip {
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.panel-chip.highlight {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(0,212,255,0.07);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.metric-card {
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.metric-val {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.metric-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.risk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: rgba(0,0,0,0.15);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  margin-bottom: 5px;
+}
+
+.risk-name {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.risk-level {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.risk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ─── HEATMAP ─── */
+.heatmap-section {
+  position: relative;
+  z-index: 5;
+  padding: 20px 40px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.heatmap-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.heatmap-grid {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hm-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 80px;
+}
+
+.hm-bar-wrap {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hm-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.hm-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hm-val {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ─── FLOW CONNECTOR ─── */
+.flow-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 0;
+  margin-left: 26px;
+}
+
+.flow-line {
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(180deg, var(--border-bright), transparent);
+}
+
+/* ─── TOOLTIP ─── */
+.tooltip {
+  position: fixed;
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  pointer-events: none;
+  z-index: 1000;
+  max-width: 220px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  transition: opacity 0.15s;
+  opacity: 0;
+}
+
+.tooltip.visible { opacity: 1; }
+
+/* ─── SCROLL STYLE ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+/* ─── PULSE ANIMATION ─── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse { animation: pulse 2s ease infinite; }
+
+/* ─── SCAN LINE EFFECT ─── */
+.scan-overlay {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,212,255,0.008) 2px, rgba(0,212,255,0.008) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+</style>
+</head>
+<body>
+
+<div class="scan-overlay"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-badge">// SYSTEM :: AI-CHAIN-ATLAS :: v2026.05</div>
+      <div class="header-title">AI 全产业链 <span>生态图谱</span></div>
+      <div class="header-subtitle">FULL STACK INTELLIGENCE INDUSTRY MAP · 2026 Q2 EDITION</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-item">
+        <div class="stat-value">$7250<span style="font-size:14px">亿</span></div>
+        <div class="stat-label">2026E Hyperscaler CAPEX</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--orange)">7</div>
+        <div class="stat-label">产业链层级</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--green)">50+</div>
+        <div class="stat-label">核心环节</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <span class="ctrl-label">视图 //</span>
+  <button class="filter-btn active" onclick="setFilter('all')">全产业链</button>
+  <button class="filter-btn" onclick="setFilter('cn')">🇨🇳 中国产业链</button>
+  <button class="filter-btn" onclick="setFilter('us')">🇺🇸 美国产业链</button>
+  <button class="filter-btn" onclick="setFilter('hotspot')">🔴 瓶颈热点</button>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" type="text" placeholder="搜索节点..." oninput="handleSearch(this.value)" />
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-layout">
+  <div class="chain-canvas" id="chainCanvas"></div>
+  <div class="detail-panel hidden" id="detailPanel">
+    <div class="panel-inner" id="panelInner"></div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+</div>
+
+<!-- HEATMAP -->
+<div class="heatmap-section">
+  <div class="heatmap-title">// 国产化率热力图 · DOMESTIC SUBSTITUTION RATE</div>
+  <div class="heatmap-grid" id="heatmapGrid"></div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ─── DATA ───
+const LAYERS = [
+  {
+    id: 1,
+    color: '#ff6b35',
+    title: '能源与电力基础设施',
+    en: 'ENERGY & POWER INFRASTRUCTURE',
+    tags: [{ text: '电力成为硬约束', type: 'hot' }, { text: '核电/燃气/绿电并行', type: 'new' }, { text: '800V HVDC', type: 'watch' }],
+    overview: 'AI产业链最底层不是GPU，而是可获得、可调度、可持续的电力。训练集群把数据中心从传统IT负载推向工业级连续负载：选址先看电网容量、输电走廊、变压器交期、PPA价格和冷却水资源。L1决定L2数据中心能不能建、L5芯片能不能跑、L7模型能不能规模化推理。',
+    nodes: [
+      { icon: '⚛️', name: '核电 / SMR', sub: 'Nuclear · Small Modular Reactor', badge: 'green', key: 'nuclear',
+        desc: '核电的核心价值是“高容量因子+低碳+稳定基荷”。大模型训练和推理负载可长期满功率运行，单园区往往需要数百MW到GW级电力，核电可以通过长期PPA、厂网直供或同区域电网消纳方式匹配。技术链条包括铀浓缩、燃料组件、反应堆压力容器、蒸汽发生器、汽轮机、主泵、DCS安全控制和退役/乏燃料管理。SMR把大型反应堆模块化，单模块通常几十到数百MW，优势是厂内预制和分期部署，但NRC/国家核安全局审批、首堆工程验证、供应链资质和保险责任是最大约束。',
+        upstream: ['铀矿/铀转化/铀浓缩', '锆合金包壳与燃料组件', '压力容器/蒸汽发生器/主泵', '核级DCS与安全仪控', '核岛土建与EPC资质'],
+        downstream: ['AI园区长期PPA', '电网基荷与调峰辅助服务', '数据中心直供电/园区微电网', '低碳电力审计与碳披露'],
+        companies: ['Constellation Energy', 'Kairos Power', 'X-energy', 'Oklo', '中国核电', '国家电投', '中广核'],
+        metrics: [{ val: '90%+', label: '核电容量因子' }, { val: '50-300MW', label: '典型SMR单模块级别' }, { val: '10+年', label: '核电许可+建设周期' }],
+        risks: [{ name: '首堆审批和公众接受度', level: 'high' }, { name: '核级设备供应商认证周期长', level: 'high' }, { name: '铀燃料供应地缘风险', level: 'mid' }] },
+      { icon: '☀️', name: '光伏 / 风电', sub: 'Solar · Wind Power', badge: 'green', key: 'solar',
+        desc: '风光电是AI数据中心低碳电力的主力来源，但天然波动，必须和储能、燃气调峰、需求响应和跨区输电组合。光伏链条从工业硅、多晶硅、硅片、电池片、组件、逆变器到升压站；风电链条从叶片、齿轮箱、发电机、变流器、主轴承、塔筒到海缆/陆缆。数据中心采购通常采用虚拟PPA、物理PPA、绿证和“24/7 carbon-free energy”小时级匹配，关键不是年发电量，而是每小时电力曲线能否覆盖GPU负载。',
+        upstream: ['工业硅/多晶硅/银浆', 'N型TOPCon/HJT/BC电池片', '逆变器与箱变', '稀土永磁材料', '风机主轴承/叶片/海缆'],
+        downstream: ['数据中心绿电PPA', '24/7 CFE小时级匹配', '储能套利与调峰', '绿证/碳资产交易', 'ESG与客户低碳承诺'],
+        companies: ['NextEra Energy', 'Ørsted', '隆基绿能', '通威股份', '阳光电源', '金风科技', '明阳智能'],
+        metrics: [{ val: '15-25年', label: 'PPA常见期限' }, { val: '2-4h', label: '锂电储能常见时长' }, { val: '24/7', label: '小时级无碳电力目标' }],
+        risks: [{ name: '弃风弃光与并网消纳', level: 'mid' }, { name: '反倾销/补贴调查影响组件出口', level: 'mid' }, { name: '风光不能单独承担基荷', level: 'high' }] },
+      { icon: '🔥', name: '燃气电站 / 调峰电源', sub: 'Gas Turbine · Peaker Plant', badge: 'yellow', key: 'gas',
+        desc: '燃气轮机是AI数据中心短中期最现实的可调度增量电源。联合循环燃机效率高、建设周期短、爬坡快，适合弥补风光波动和电网接入不足。技术环节包括燃机热端叶片、压气机、燃烧室、余热锅炉、蒸汽轮机、SCR脱硝、天然气管网和LNG供应。美国数据中心集群常把燃气电站、储能和电网接入做成一体化园区；中国场景更多依赖电网侧统筹和工业园区综合能源。',
+        upstream: ['天然气/LNG长协', '重型燃气轮机', '余热锅炉HRSG', '燃机热端高温合金', 'SCR脱硝与碳捕集预留'],
+        downstream: ['数据中心园区自备电', '电网调峰容量', '风光储互补', '应急备用与黑启动'],
+        companies: ['GE Vernova', 'Siemens Energy', 'Mitsubishi Power', '新奥能源', '华电集团', '国家能源集团'],
+        metrics: [{ val: '18-36月', label: '燃机电站建设周期' }, { val: '60%+', label: '联合循环效率上限' }, { val: '分钟级', label: '快速爬坡响应' }],
+        risks: [{ name: '天然气价格和管网容量', level: 'mid' }, { name: '碳排放与环保许可', level: 'mid' }, { name: '燃机核心热端被少数厂商控制', level: 'high' }] },
+      { icon: '⚡', name: 'HVDC / 供配电', sub: '800V High Voltage DC', badge: 'yellow', key: 'hvdc',
+        desc: 'AI机架功率从10kW级进入50-100kW+后，传统“交流UPS-PDU-服务器PSU”链路损耗、铜耗和占地都变成瓶颈。HVDC把中压交流经整流后以高压直流送到机架，再由板级DC/DC给GPU、CPU、NIC、风扇和泵供电。关键技术包括SiC MOSFET/IGBT功率模块、LLC/相移全桥拓扑、母线槽、热插拔保护、绝缘监测、短路选择性保护和电弧检测。800V HVDC的本质是提高传输电压、降低电流，从而减铜、减损耗、提高机架密度。',
+        upstream: ['SiC/IGBT功率器件', '中压变压器与整流柜', '铜母排/母线槽', '熔断器/断路器/绝缘监测', '数字电源控制芯片'],
+        downstream: ['AI机架PDU/RPP', '液冷CDU供电', '服务器PSU与板级VRM', '园区微电网并网接口'],
+        companies: ['ABB', 'Schneider Electric', 'Eaton', 'Vertiv', 'Delta台达', '麦格米特', '特变电工', '许继电气'],
+        metrics: [{ val: '±400V/800V', label: '主流直流母线方向' }, { val: '-30-45%', label: '铜耗下降潜力' }, { val: '2-3年', label: '大型变压器交期' }],
+        risks: [{ name: '电气安全标准尚未完全统一', level: 'mid' }, { name: '大型变压器全球短缺', level: 'high' }, { name: '高压直流运维人才稀缺', level: 'mid' }] },
+      { icon: '🔋', name: '储能 / UPS', sub: 'Energy Storage · UPS', badge: 'yellow', key: 'storage',
+        desc: 'UPS不是普通备用电池，而是GPU集群“不断电”的最后防线。AI训练任务一旦掉电，可能损失数小时到数天checkpoint进度；推理服务掉电会直接影响SLA。链条包括电芯、BMS、PCS、STS静态切换、飞轮UPS、柴油/燃气发电机、消防系统和电池热管理。锂电UPS适合高功率短时备电，液流/钠硫/压缩空气适合长时储能，柴油机仍用于多小时灾备。数据中心还会把储能接入需求响应和电价套利，但必须保证备用容量不被交易透支。',
+        upstream: ['LFP电芯/钠电/液流电池', 'BMS/PCS/EMS', 'STS静态切换开关', '柴油机/燃气机组', '消防与热失控监测'],
+        downstream: ['A/B路冗余供电', '训练checkpoint保护', '推理SLA保障', '电网需求响应', '峰谷价差套利'],
+        companies: ['CATL宁德时代', '比亚迪', 'Tesla Megapack', 'Eaton', 'Vertiv', '科华数据', '阳光电源'],
+        metrics: [{ val: 'N+1/N+2', label: '常见冗余设计' }, { val: '<10ms', label: '静态切换目标' }, { val: '15min-4h', label: 'UPS到储能覆盖区间' }],
+        risks: [{ name: '电池热失控与消防认证', level: 'high' }, { name: '备用容量和电力交易冲突', level: 'mid' }, { name: '电芯价格周期波动', level: 'mid' }] },
+      { icon: '🧊', name: '水资源 / 热能回收', sub: 'Water · Heat Reuse · Thermal', badge: 'green', key: 'waterheat',
+        desc: '电力之外，水和热也是AI基础设施的隐性约束。蒸发冷却会消耗大量水资源，液冷把热量集中到冷却液后，反而更容易做余热回收，用于园区供暖、温室、工业低温热或吸收式制冷。关键指标包括WUE（水使用效率）、供回水温度、闭式冷却塔、干冷器、板式换热器、热泵和水处理。寒冷地区可用自然冷却降低PUE，缺水地区更依赖干冷或闭式系统。',
+        upstream: ['取水许可/中水回用', '冷却塔/干冷器', '板式换热器与泵阀', '水处理药剂和过滤', '热泵与区域供热管网'],
+        downstream: ['数据中心冷却系统', '园区余热回收', '市政供暖/农业温室', 'PUE/WUE合规披露'],
+        companies: ['Veolia', 'Xylem', 'SPX Cooling', 'Johnson Controls', '英维克', '高澜股份', '同飞股份'],
+        metrics: [{ val: 'WUE', label: '水使用效率核心指标' }, { val: '45-60°C', label: '液冷回水可利用温区' }, { val: 'PUE<1.2', label: '先进园区目标' }],
+        risks: [{ name: '取水许可限制选址', level: 'mid' }, { name: '高温回水影响芯片温度裕度', level: 'mid' }, { name: '余热商业模式依赖本地负荷', level: 'low' }] },
+    ],
+    upstream: ['铀/天然气/多晶硅/稀土/铜铝等大宗资源', '电力设备制造与电网规划', '地方政府用地用水审批', '碳市场与绿证制度'],
+    downstream: ['AIDC园区选址', '中压/高压接入', 'HVDC机架供电', 'UPS/BESS备电', '液冷与热管理系统'],
+    bottleneck: '⚠️ L1的核心瓶颈是“电力可获得性”而非单纯电价：大型变压器、燃机、并网排队、输电走廊和取水许可都可能把GPU交付变成闲置资产。AI数据中心正在从IT项目变成能源工程项目，先锁电、再建楼、再上柜。'
+  },
+  {
+    id: 2,
+    color: '#ff9f1c',
+    title: '数据中心基础设施',
+    en: 'DATA CENTER INFRASTRUCTURE',
+    tags: [{ text: 'AI Factory', type: 'hot' }, { text: '液冷主流化', type: 'new' }, { text: '机架密度飙升', type: 'hot' }],
+    overview: 'L2把L1的电力转化为可部署GPU的物理工厂：土地、电网接入、建筑、机电、液冷、机柜、消防、安防、布线和运维系统共同决定算力交付速度。AI数据中心和传统云数据中心不同，约束从“服务器数量”转为“每机架功率、冷却能力、网络拓扑和交付节奏”。',
+    nodes: [
+      { icon: '🏭', name: '超大规模数据中心', sub: 'Hyperscale DC · AI Factory', badge: 'red', key: 'hyperscale',
+        desc: 'AI Factory是围绕GPU集群而不是通用机柜设计的数据中心。建设流程从选址、电力可研、并网申请、土地/水许可、环评、土建、变电站、机电总包、网络接入、上架验收到SRE运营。关键设计指标包括IT Load、PUE、WUE、机架密度、可用性等级、故障域划分、同步训练网络直径、火灾分区和物理安防。单个园区通常采用多栋楼、多变电站、多Meet-Me-Room和分期交付，避免一次性建设过慢。',
+        upstream: ['土地/电力/水资源许可', 'EPC总包与机电设计院', '高压变电站与柴油/燃气备电', '骨干光纤与运营商接入', 'GPU服务器交付排期'],
+        downstream: ['GPU Cluster上架', '云厂商IaaS/GPU租赁', '大模型训练与推理服务', '企业私有云/托管算力'],
+        companies: ['Microsoft Fairwater', 'Google Data Centers', 'Meta', 'Amazon AWS', 'CoreWeave', 'Equinix', 'Digital Realty', '万国数据', '秦淮数据'],
+        metrics: [{ val: '100MW-GW', label: 'AI园区电力等级' }, { val: '18-36月', label: '大型园区交付周期' }, { val: 'T3/T4+', label: '可用性设计参考' }],
+        risks: [{ name: '电力接入排队晚于GPU到货', level: 'high' }, { name: '土建和机电长周期设备拖延', level: 'mid' }, { name: '同一区域电网拥塞', level: 'mid' }] },
+      { icon: '🧱', name: '机房土建 / 模块化交付', sub: 'Shell · MEP · Prefab Module', badge: 'yellow', key: 'construction',
+        desc: '数据中心不是普通厂房，结构荷载、层高、抗震、防火、冷热通道、吊装路径和运维动线都围绕高密度机柜设计。AI项目越来越多采用预制化电力模块、预制冷站、集装箱式GPU单元和标准化机房Pod，以缩短从“土地可用”到“GPU可训练”的时间。MEP（机电）通常占总投资大头，包含电气、暖通、给排水、消防、弱电和自控。',
+        upstream: ['钢结构/混凝土/抗震设计', '机电总包MEP', '预制化电力模块', '冷站与管廊', '消防气体/水喷淋系统'],
+        downstream: ['白空间机房交付', '机柜/母线/桥架安装', '液冷管路接入', '分期扩容与快速复制'],
+        companies: ['AECOM', 'Jacobs', 'DPR Construction', 'Vertiv模块化方案', '华为预制模块', '维谛技术', '数据港'],
+        metrics: [{ val: '6-12月', label: '模块化缩短交付潜力' }, { val: '1-2t+', label: 'AI机柜静载常见等级' }, { val: 'MEP>50%', label: '数据中心投资占比常见区间' }],
+        risks: [{ name: '定制化过高导致复制慢', level: 'mid' }, { name: '消防规范与液冷形态适配', level: 'mid' }, { name: '施工窗口受设备交期牵制', level: 'high' }] },
+      { icon: '💧', name: '液冷系统', sub: 'Liquid Cooling · Immersion', badge: 'red', key: 'cooling',
+        desc: '液冷是AI服务器从“能运行”到“高密度可规模化”的关键。冷板式DLC把GPU/CPU/HBM热量通过冷板、歧管、快接头和CDU带走，适合NVIDIA/AMD主流服务器；浸没式液冷把整机浸入介电液，适合极高密度但维护生态复杂；喷淋/两相液冷在实验和特定场景推进。关键细节包括一次侧/二次侧换热、水质控制、泄漏检测、泵冗余、冷却液兼容性、快接头压降、回水温度和服务器保修边界。',
+        upstream: ['冷板/歧管/快接头', 'CDU冷却分配单元', '泵阀/传感器/过滤器', '介电冷却液/缓蚀剂', '冷水机组/干冷器/板换'],
+        downstream: ['GB200/B200/Rubin机架散热', '机房PUE优化', '余热回收', '高密度改造项目', '服务器厂商保修体系'],
+        companies: ['Vertiv', 'Schneider Electric', 'CoolIT', 'Submer', 'GRC', '英维克', '高澜股份', '同飞股份'],
+        metrics: [{ val: '50-120kW', label: '当前AI机架液冷密度' }, { val: '1MW+', label: '远期单机架探索方向' }, { val: 'PUE 1.1x', label: '先进液冷园区目标' }],
+        risks: [{ name: '老数据中心管路改造成本高', level: 'high' }, { name: '泄漏/腐蚀/水质失控', level: 'mid' }, { name: '服务器、CDU、冷站责任边界复杂', level: 'mid' }] },
+      { icon: '🔌', name: '机柜供电 / 母线 / PDU', sub: 'Rack Power · Busway · PDU', badge: 'yellow', key: 'pdu',
+        desc: 'L2供电链从高压变电站进入中压配电，再到UPS/HVDC、列头柜、母线槽、机柜PDU和服务器PSU。AI机架高电流导致铜排温升、插接箱容量、断路器选择性保护和谐波治理成为设计重点。高密度机柜通常需要A/B双路、盲插电源、机架级功率监测和电源遥测，与调度系统联动做功率封顶和负载迁移。',
+        upstream: ['中压开关柜/变压器', 'UPS/HVDC整流模块', '母线槽/列头柜/RPP', '智能PDU/插接箱', '电能质量监测'],
+        downstream: ['AI服务器双路供电', '机架级遥测与限功率', '液冷泵和CDU供电', '容量规划和账单分摊'],
+        companies: ['Schneider Electric', 'Eaton', 'ABB', 'Vertiv', 'Legrand', 'Delta台达', '麦格米特', '科华数据'],
+        metrics: [{ val: 'A/B路', label: '关键负载冗余' }, { val: '50-100kW+', label: 'AI机柜供电设计区间' }, { val: '1%级', label: '机架计量精度目标' }],
+        risks: [{ name: '高电流温升和接插件可靠性', level: 'mid' }, { name: '短路选择性保护设计困难', level: 'mid' }, { name: '标准从AC向HVDC迁移带来兼容问题', level: 'mid' }] },
+      { icon: '🧊', name: '冷站 / 暖通 / 热管理', sub: 'Chiller Plant · HVAC · Thermal Loop', badge: 'green', key: 'thermal',
+        desc: '液冷服务器并不意味着不需要暖通，热量只是从空气侧转移到水侧。完整链路包括服务器冷板、CDU、二次侧水环、板换、一次侧冷冻水、冷水机组、冷却塔/干冷器和控制系统。关键技术指标是供回水温差、泵功耗、自然冷却小时数、水质、电导率、颗粒物、冗余泵组和阀门控制。高回水温度有利于free cooling和余热回收，但会压缩芯片散热裕度。',
+        upstream: ['冷水机组/磁悬浮压缩机', '冷却塔/干冷器', '泵阀/板换/管路', '楼宇自控BAS', '水处理与泄漏检测'],
+        downstream: ['液冷环路稳定运行', '风冷残余热负载处理', '自然冷却降PUE', '余热回收和区域供暖'],
+        companies: ['Johnson Controls', 'Trane', 'Carrier', 'Vertiv', '英维克', '申菱环境', '佳力图'],
+        metrics: [{ val: 'N+1', label: '冷站冗余常见配置' }, { val: '10-15°C', label: '供回水温差设计关注点' }, { val: 'free cooling', label: '寒冷地区核心收益' }],
+        risks: [{ name: '冷站与IT负载动态耦合复杂', level: 'mid' }, { name: '水质导致冷板堵塞/腐蚀', level: 'high' }, { name: '极端高温削弱自然冷却', level: 'mid' }] },
+      { icon: '🖥️', name: 'DCIM / 智能运营', sub: 'Data Center Infra Management', badge: 'green', key: 'dcim',
+        desc: 'DCIM把“楼宇侧”和“IT侧”连接起来，监控从变压器、UPS、PDU、CDU、冷站到服务器BMC/NIC的遥测数据。AI集群运营关注的不只是PUE，还包括GPU利用率、功率封顶、热热点、网络拥塞、作业失败率、checkpoint位置和故障域。先进运营会把DCIM、BMS、CMDB、Kubernetes/Slurm、网络控制器和告警系统打通，实现容量预测、故障定位和能耗优化。',
+        upstream: ['传感器/电表/流量计', 'BMS楼宇管理系统', '服务器BMC/IPMI/Redfish', '网络Telemetry', 'CMDB资产系统'],
+        downstream: ['PUE/WUE/碳排监控', 'GPU集群调度优化', '预测性维护', '容量规划', 'SLA和事故复盘'],
+        companies: ['Nlyte', 'Sunbird', 'Schneider EcoStruxure', 'Vertiv', '华为数字能源', '浪潮信息', '中兴通讯'],
+        metrics: [{ val: '秒级', label: '关键遥测采样频率' }, { val: '99.99%+', label: '服务可用性目标' }, { val: '闭环控制', label: '电力-冷却-调度联动方向' }],
+        risks: [{ name: 'OT系统接入带来安全边界扩大', level: 'mid' }, { name: '多厂商协议碎片化', level: 'mid' }, { name: '遥测数据质量影响自动化决策', level: 'low' }] },
+    ],
+    upstream: ['L1电力/水/土地资源', '机电设备与工程总包', '冷却与供配电设备', '骨干网络接入', 'GPU服务器供应链'],
+    downstream: ['GPU集群部署', '云厂商GPU实例', '大模型训练/推理', '企业托管算力', '边缘/区域算力节点'],
+    bottleneck: '⚠️ L2的瓶颈是“交付工程化”：即使芯片和电力都锁定，液冷管路、机电长周期设备、母线容量、冷站冗余、消防规范和运维系统任何一环没准备好，GPU都无法形成可计费算力。'
+  },
+  {
+    id: 3,
+    color: '#00d4ff',
+    title: '网络通信（光通信/光纤/交换）',
+    en: 'NETWORKING · OPTICAL COMM · SWITCHING',
+    tags: [{ text: '800G/1.6T', type: 'hot' }, { text: 'Scale-out瓶颈', type: 'risk' }, { text: 'CPO/LPO', type: 'new' }],
+    overview: 'L3决定多卡、多机、多数据中心能否组成一台“巨型计算机”。训练侧需要低延迟、高带宽、低丢包和确定性拥塞控制；推理侧需要高吞吐、东西向流量隔离和KV Cache/RAG存储访问。光模块、交换芯片、NIC/DPU、NVLink/InfiniBand/RoCE、光纤和DCI共同构成AI算力网络。',
+    nodes: [
+      { icon: '🔆', name: '光模块（800G/1.6T）', sub: 'Optical Transceiver · CPO/LPO', badge: 'red', key: 'optics',
+        desc: '光模块把交换机/网卡的高速电信号转换为光信号，是AI网络的耗材级核心部件。800G通常采用8x100G或4x200G通道，1.6T走向8x200G/4x400G，调制方式从NRZ到PAM4并继续提高SerDes速率。关键器件包括EML/DFB/VCSEL激光器、硅光调制器、TIA、Driver、DSP、光引擎、FAU和MPO/LC连接器。LPO去掉或简化DSP以降低功耗和成本，但对链路预算、交换机SerDes和运维要求更高；CPO把光引擎贴近交换ASIC，降低板上电通道损耗，是未来高端交换的方向。',
+        upstream: ['InP EML/DFB激光器', '硅光PIC与调制器', 'TIA/Driver/DSP芯片', 'FAU光纤阵列与陶瓷插芯', '高速PCB与热设计'],
+        downstream: ['Top-of-Rack交换', 'GPU集群Scale-out网络', 'DCI数据中心互联', '云厂商东西向流量扩容'],
+        companies: ['中际旭创', '新易盛', '天孚通信', '光迅科技', 'Coherent', 'Lumentum', 'Marvell', 'Broadcom'],
+        metrics: [{ val: '800G', label: '当前主流放量规格' }, { val: '1.6T', label: '下一代导入规格' }, { val: '15-25W+', label: '高端模块功耗关注区间' }],
+        risks: [{ name: 'EML/硅光良率和封装耦合难度高', level: 'high' }, { name: 'LPO链路稳定性依赖系统级调优', level: 'mid' }, { name: '1.6T散热和测试成本上升', level: 'high' }] },
+      { icon: '🌐', name: '光纤光缆', sub: 'Fiber Optic Cable · Submarine', badge: 'green', key: 'fiber',
+        desc: '光纤光缆是AI网络的物理道路。机房内短距使用AOC/DAC/多模或单模跳线，园区和城域互联使用单模光纤，跨区域训练和数据同步依赖长距相干传输和海底光缆。光纤链条从高纯石英、预制棒、拉丝、涂覆、成缆到连接器端面研磨与测试。AI数据中心内部对布线密度、弯曲半径、端面清洁、链路损耗和端口资产管理要求极高，布线错误会直接造成训练掉速或重传。',
+        upstream: ['高纯石英与光纤预制棒', '拉丝塔与涂覆材料', 'MPO/MTP/LC连接器', '光纤管理面板', 'OTDR/插损测试设备'],
+        downstream: ['机房Leaf-Spine布线', '园区数据中心互联', '城域/骨干传输', '跨洋海底光缆', '多Region数据复制'],
+        companies: ['长飞光纤', '中天科技', '亨通光电', '烽火通信', 'Corning', 'Prysmian', 'SubCom'],
+        metrics: [{ val: '<0.17dB/km', label: 'G.654E超低损耗目标' }, { val: 'MPO-16/24', label: '高密度连接形态' }, { val: '10-80km+', label: 'DCI常见距离范围' }],
+        risks: [{ name: '海缆路由和登陆站地缘风险', level: 'mid' }, { name: '端面污染导致链路误码', level: 'mid' }, { name: '机房布线密度提升带来运维复杂度', level: 'low' }] },
+      { icon: '🧠', name: '以太网交换芯片', sub: 'Ethernet Switch ASIC · Tomahawk/Spectrum', badge: 'red', key: 'switchasic',
+        desc: '交换芯片决定AI集群Scale-out网络的端口速率、总交换容量、缓冲、遥测和拥塞控制能力。以太网方案常采用Leaf-Spine或Dragonfly+拓扑，配合RoCEv2、PFC、ECN、QCN/HPCC等机制让RDMA在无损或近似无损网络上运行。关键技术是高速SerDes（112G/224G PAM4）、大规模端口扇出、片上buffer、可编程流水线、INT遥测、故障隔离和流量工程。',
+        upstream: ['112G/224G SerDes IP', '先进制程交换ASIC', '高速PCB/Retimer', '光模块和DAC/AEC线缆', '交换机NOS软件'],
+        downstream: ['RoCE训练网络', '云厂商AI集群', '多租户GPU网络隔离', '网络遥测和拥塞控制'],
+        companies: ['Broadcom Tomahawk', 'NVIDIA Spectrum-X', 'Cisco Silicon One', 'Marvell Teralynx', 'Arista', '华为CloudEngine', '新华三'],
+        metrics: [{ val: '51.2T/102.4T', label: '高端交换ASIC容量方向' }, { val: '112G/224G', label: 'SerDes代际' }, { val: '微秒级', label: '交换时延关注点' }],
+        risks: [{ name: 'PFC风暴和拥塞扩散', level: 'high' }, { name: '交换芯片由少数厂商主导', level: 'mid' }, { name: '多租户隔离和性能确定性难兼顾', level: 'mid' }] },
+      { icon: '🔀', name: 'NVLink / InfiniBand / RoCE', sub: 'GPU Fabric · RDMA · Collective', badge: 'red', key: 'nvlink',
+        desc: 'AI训练网络分为Scale-up和Scale-out：同一节点或机架内用NVLink/NVSwitch提供超高带宽GPU互联，跨服务器用InfiniBand或RoCE以太网做RDMA。训练时AllReduce、AllGather、ReduceScatter等集合通信会反复同步梯度和参数，网络抖动会直接拉低MFU。关键技术包括NCCL通信库、SHARP网内聚合、自适应路由、GPUDirect RDMA、拓扑感知调度和故障重路由。',
+        upstream: ['NVSwitch/NVLink芯片', 'ConnectX/BlueField网卡', 'NCCL/RCCL通信库', '高速铜缆/光模块', '拓扑编排软件'],
+        downstream: ['GB200/Rubin NVL72', '万卡训练集群', 'MoE专家并行', '数据并行/张量并行/流水并行', '低延迟推理集群'],
+        companies: ['NVIDIA', 'Mellanox', 'AMD Infinity Fabric/RCCL', 'Intel Gaudi Ethernet', '华为昇腾HCCS/HCCL'],
+        metrics: [{ val: 'TB/s级', label: 'Scale-up GPU互联带宽' }, { val: '400G/800G', label: 'Scale-out端口速率' }, { val: 'NCCL', label: '主流集合通信库' }],
+        risks: [{ name: 'NVIDIA封闭生态绑定硬件和软件', level: 'mid' }, { name: '大规模作业对尾延迟极敏感', level: 'high' }, { name: '国产集群通信库成熟度不足', level: 'mid' }] },
+      { icon: '🧩', name: 'NIC / DPU / SmartNIC', sub: 'ConnectX · BlueField · Offload', badge: 'yellow', key: 'nicdpu',
+        desc: 'NIC/DPU是服务器接入AI网络的入口。普通NIC负责收发包和RDMA，DPU/SmartNIC进一步卸载虚拟交换、存储、加密、安全隔离、遥测和多租户QoS。AI云服务需要把GPU裸金属、容器网络、分布式存储和租户隔离同时做好，DPU可以降低CPU占用并提升安全边界。关键能力包括RDMA verbs、SR-IOV、GPUDirect、IPsec/TLS卸载、NVMe-oF和可编程数据面。',
+        upstream: ['网卡ASIC/ARM控制核', 'PCIe 5.0/6.0接口', 'RDMA协议栈', '固件和驱动', '安全加密模块'],
+        downstream: ['GPU服务器接入', '云上裸金属网络', '分布式存储访问', '多租户安全隔离', '网络遥测'],
+        companies: ['NVIDIA ConnectX/BlueField', 'Broadcom', 'Marvell', 'Intel IPU', 'Pensando/AMD', '星云智联'],
+        metrics: [{ val: '400G/800G', label: 'AI服务器网卡速率' }, { val: 'PCIe 5/6', label: '主机接口代际' }, { val: 'RDMA', label: '低延迟访问核心' }],
+        risks: [{ name: '驱动/固件版本影响集群稳定性', level: 'mid' }, { name: 'DPU可观测性不足导致排障困难', level: 'mid' }, { name: 'PCIe带宽成为局部瓶颈', level: 'low' }] },
+      { icon: '🔄', name: 'ROADM / OXC / DCI', sub: 'Optical Switching · DWDM · Coherent', badge: 'yellow', key: 'oadm',
+        desc: '数据中心之间的流量依赖DCI和骨干光传输。DWDM把多波长复用到一根光纤，相干光模块通过高阶调制和DSP补偿色散/偏振，ROADM和OXC实现波长级或光纤级调度，减少O-E-O转换。AI场景中，跨园区训练通常受限于延迟，更多用于数据复制、模型分发、灾备、RAG数据同步和跨Region推理调度。',
+        upstream: ['WSS波长选择开关', 'EDFA/Raman光放大器', '相干DSP和硅光器件', '线路系统与光层控制器', '海缆/陆缆资源'],
+        downstream: ['数据中心互联DCI', '模型权重分发', '训练数据同步', '跨Region容灾', '云骨干网络'],
+        companies: ['Ciena', 'Infinera', 'Nokia', '烽火通信', '华为光网络', '中兴通讯', 'NVIDIA Spectrum-X'],
+        metrics: [{ val: '400G-ZR/ZR+', label: '主流相干DCI形态' }, { val: 'Tbps/光纤', label: 'DWDM复用能力' }, { val: '毫秒级/km', label: '距离决定跨区训练上限' }],
+        risks: [{ name: '长距延迟限制同步训练', level: 'mid' }, { name: '相干DSP供应和功耗约束', level: 'mid' }, { name: '跨境数据与海缆政策风险', level: 'mid' }] },
+    ],
+    upstream: ['III-V激光器/硅光/高速DSP', '交换ASIC与SerDes IP', '光纤预制棒和连接器', 'NIC/DPU芯片', '网络操作系统与通信库'],
+    downstream: ['GPU集群Scale-up/Scale-out', '云厂商骨干网', '大模型分布式训练', '推理服务东西向流量', 'RAG/存储访问网络'],
+    bottleneck: '⚠️ L3的核心瓶颈是“带宽、延迟、丢包和拥塞控制的系统工程”。光模块短缺只是表象，真正难点是交换芯片、NIC、光链路、拓扑、NCCL/RDMA协议栈和调度系统必须一起调优，否则万卡集群会因为少量慢链路或拥塞热点整体掉速。'
+  },
+  {
+    id: 4,
+    color: '#9d4edd',
+    title: '存储与内存',
+    en: 'MEMORY & STORAGE · HBM SUPERCYCLE',
+    tags: [{ text: 'HBM4战争', type: 'hot' }, { text: '供应告急', type: 'risk' }],
+    overview: '"AI内存超级周期"：HBM市场2027年预计$330亿。SK海力士2026年全年HBM产能在2025年H1已售罄。单个HBM3E模块溢价普通DDR5约10倍。CoWoS封装是组合芯片出货的最终瓶颈。',
+    nodes: [
+      { icon: '🧠', name: 'HBM4（高带宽内存）', sub: 'High Bandwidth Memory Gen4', badge: 'red', key: 'hbm4',
+        desc: 'HBM4是2026年最热供应战场。SK海力士16层48GB HBM4（CES 2026展示，Q3量产）；三星1c工艺HBM4通过NVIDIA Rubin测试；Micron 12层36GB HBM4冲刺中。每颗Rubin GPU需8颗HBM4，单栈带宽1.65TB/s+。',
+        upstream: ['300mm DRAM晶圆（硅片）', 'MR-MUF/混合键合工艺', 'TSV铜柱互联', 'TSMC 12nm逻辑基底（SK海力士合作）'],
+        downstream: ['NVIDIA Rubin GPU（288GB HBM4）', 'AMD MI350+', '下一代AI训练集群'],
+        companies: ['SK海力士（62%市占）', '三星（17%）', '美光Micron（21%）'],
+        metrics: [{ val: '>1.65TB/s', label: 'HBM4单颗带宽' }, { val: '100%', label: '2026年产能已锁定' }],
+        risks: [{ name: '2026年产能完全售罄', level: 'high' }, { name: '16层良率极低', level: 'high' }] },
+      { icon: '📊', name: 'HBM3E（当前主力）', sub: 'HBM3E · 12-Hi Stack', badge: 'yellow', key: 'hbm3e',
+        desc: '2026年仍占HBM总出货约66%（HBM4放量前）。H100/H200/B200每颗GPU配8颗HBM3E，单价$60-100/模块（普通DDR5同容量仅$5-10）。三星因良率问题落后SK海力士超一年，已回追。',
+        upstream: ['DRAM晶圆', 'MR-MUF封装工艺', 'TSV钻孔技术'],
+        downstream: ['NVIDIA H200/B200 GPU', 'AMD MI300X/MI325X', '大模型训练集群'],
+        companies: ['SK海力士', '三星', '美光'],
+        metrics: [{ val: '$60-100', label: '单模块价格' }, { val: '66%', label: '2026年HBM出货占比' }],
+        risks: [{ name: '三星良率仍是隐患', level: 'mid' }, { name: '价格2026继续上涨20%', level: 'high' }] },
+      { icon: '💾', name: '3D NAND / NVMe SSD', sub: '232-Layer+ · PCIe 5.0', badge: 'green', key: 'nand',
+        desc: '3D NAND持续堆叠：232层→300层+。PCIe 5.0 NVMe SSD用于AI训练数据集高速加载。企业级全闪存阵列（AFA）是AI存储主流。NVIDIA Rubin平台新增BlueField-4存储处理器，配套agentic AI推理。',
+        upstream: ['3D NAND晶圆', 'PCIe 5.0控制器（Marvell/博通）', 'DRAM缓存'],
+        downstream: ['AI训练数据集存储', '模型权重存储', 'RAG向量数据库底层'],
+        companies: ['三星', '铠侠（Kioxia）', 'SK海力士', '美光', 'Pure Storage', 'NetApp'],
+        metrics: [{ val: '300层+', label: '最新3D NAND层数' }, { val: 'PCIe 5.0', label: '最新接口标准' }],
+        risks: [{ name: '堆叠层数接近物理极限', level: 'mid' }, { name: '写入耐久度下降', level: 'low' }] },
+      { icon: '📦', name: 'CoWoS先进封装', sub: 'Chip-on-Wafer-on-Substrate', badge: 'red', key: 'cowos',
+        desc: 'CoWoS是将HBM+GPU整合到同一基板的关键工序，是AI芯片出货的终极瓶颈。NVIDIA锁定台积电2025-2026年超60%CoWoS产能。台积电月产能：2024年底3.5万→2025年底8万→2026年底目标13万片。',
+        upstream: ['硅中介层（Silicon Interposer）', '台积电N3P晶圆', 'ABF载板', '先进基板'],
+        downstream: ['NVIDIA B200/Rubin GPU', 'AMD MI系列', 'Google TPU', '自定义ASIC'],
+        companies: ['台积电（CoWoS垄断地位）', 'ASE日月光（辅助）', '安靠Amkor（辅助）'],
+        metrics: [{ val: '13万片/月', label: '台积电2026目标产能' }, { val: '>60%', label: 'NVIDIA占台积电CoWoS' }],
+        risks: [{ name: '最严重产能瓶颈', level: 'high' }, { name: '有货也可能封装不足', level: 'high' }] },
+    ],
+    upstream: ['300mm硅片', 'DRAM/NAND晶圆', '台积电CoWoS产能', 'MR-MUF封装材料'],
+    downstream: ['AI训练/推理GPU', '大模型权重存储', 'Agent推理上下文缓存'],
+    bottleneck: '⚠️ 双重瓶颈：①HBM4产能100%预售/锁定至2026年底，整体短缺持续到2028年；②台积电CoWoS封装"有芯无封"困境，NVIDIA锁定60%+产能，其他客户排队6-9月。'
+  },
+  {
+    id: 5,
+    color: '#ff3355',
+    title: '半导体与芯片',
+    en: 'SEMICONDUCTORS & CHIPS · CORE LAYER',
+    tags: [{ text: 'Rubin发布', type: 'new' }, { text: '制裁升级', type: 'risk' }, { text: '国产追赶', type: 'watch' }],
+    overview: 'NVIDIA Vera Rubin（2026年H2）：336B晶体管/288GB HBM4/50 PFLOPS，vs Blackwell推理成本降10倍。B200/GB200 backlog达360万颗，售罄至2026年中。美国SAFE CHIPS Act全面禁止Blackwell级出口中国。',
+    nodes: [
+      { icon: '🟢', name: 'NVIDIA Blackwell / Rubin', sub: 'B200·GB200·VR200·NVL72', badge: 'red', key: 'nvidia',
+        desc: 'B200：192GB HBM3e，20 PFLOPS FP4，单价$30-40K，毛利率81%。GB200 NVL72（72卡架）：~$3-5M。Vera Rubin（VR200）：336B晶体管，TSMC 3nm，288GB HBM4，22TB/s，50 PFLOPS FP4——2026年H2交付。NVL144 CPX：8 exaflops + 100TB快速内存/机架，面向百万token推理和视频生成。',
+        upstream: ['台积电（N3P/4NP晶圆）', 'SK海力士HBM4', 'TSMC CoWoS封装', 'NVLink Switch芯片'],
+        downstream: ['Hyperscaler AI训练集群', 'CoreWeave/Lambda AI云', '大模型公司训练推理'],
+        companies: ['NVIDIA（NVDA）'],
+        metrics: [{ val: '50 PFLOPS', label: 'Rubin FP4算力' }, { val: '$880万', label: 'Rubin NVL72预计机架价' }],
+        risks: [{ name: 'SAFE CHIPS Act出口禁令', level: 'high' }, { name: 'CoWoS/HBM4供应', level: 'high' }] },
+      { icon: '🔴', name: 'AMD MI350 / MI300X', sub: 'Instinct MI Series', badge: 'yellow', key: 'amd',
+        desc: 'MI300X：192GB HBM3，6TB/s，微软Azure/Meta已大量采购。MI325X：256GB HBM3，性能逼近H200。MI350（2026年）正式对标Blackwell。ROCm软件生态持续追赶CUDA但仍有差距。',
+        upstream: ['台积电5nm/3nm晶圆', 'SK海力士/Micron HBM', 'TSMC CoWoS封装'],
+        downstream: ['Azure ND实例', 'Meta AI集群', 'ROCm开发者生态'],
+        companies: ['AMD（AMD）'],
+        metrics: [{ val: '192GB', label: 'MI300X HBM3容量' }, { val: '~40-50%', label: '性能落后B200' }],
+        risks: [{ name: 'CUDA软件生态壁垒', level: 'high' }, { name: 'CoWoS产能分配弱势', level: 'mid' }] },
+      { icon: '🏠', name: '华为昇腾910B/C', sub: 'Ascend AI · 国产算力', badge: 'yellow', key: 'ascend',
+        desc: '华为昇腾910B（7nm等效，中芯国际N+2工艺）是制裁下中国算力主力。910C（2025迭代中）性能差距缩小。MindSpore框架对接昇腾生态。国内大模型公司（百度/阿里/字节）大量采购昇腾集群。',
+        upstream: ['中芯国际N+2（7nm等效）晶圆', '国产HBM替代（待研发）', '先进封装（长电/通富）'],
+        downstream: ['国内AI大模型训练（百度/阿里/字节）', '国家级算力中心', '军工/政务算力'],
+        companies: ['华为（昇腾）', '寒武纪（MLU590）', '燧原科技', '海光信息', '壁仞科技'],
+        metrics: [{ val: '7nm等效', label: '910B制程' }, { val: '300-500+', label: '国内算力集群规模（千卡）' }],
+        risks: [{ name: 'HBM无法进口/国产未突破', level: 'high' }, { name: 'EUV光刻被完全封锁', level: 'high' }] },
+      { icon: '🔵', name: 'Google TPU / AWS Trainium', sub: 'Custom ASIC · Cloud-only', badge: 'green', key: 'tpu',
+        desc: 'Google Trillium（TPU v6，2025年）：减少对NVIDIA依赖，自给自足训练。AWS Trainium 2（2024年）+Inferentia 3（2025年）：亚马逊自研算力占比持续提升。Meta MTIA v2：推理专项。',
+        upstream: ['台积电先进制程', '高带宽内存', '定制封装'],
+        downstream: ['谷歌内部LLM训练', 'AWS SageMaker推理', 'Meta推理集群'],
+        companies: ['Google', 'Amazon', 'Meta', 'Microsoft（Project Athena）'],
+        metrics: [{ val: '30%+', label: '2026年Hyperscaler自研芯片占比目标' }, { val: '-25%', label: '对NVIDIA依赖减少目标' }],
+        risks: [{ name: '软件生态从零构建', level: 'mid' }, { name: '性能仍落后NVIDIA', level: 'mid' }] },
+      { icon: '⚙️', name: 'EDA / IP核 / 设计工具', sub: 'Synopsys · Cadence · ARM', badge: 'green', key: 'eda',
+        desc: 'Synopsys+Cadence+Siemens EDA三足鼎立，AI芯片设计起点。ARM Neoverse V3用于NVIDIA Vera CPU 88核Olympus。RISC-V开源生态崛起，国内加速布局。SerDes IP（224G PAM4）是高速互联关键。',
+        upstream: ['芯片架构研究', '算法/模型需求', '制程工艺PDK'],
+        downstream: ['Fabless芯片设计公司', 'IDM（英特尔/三星）', '无晶圆厂IP授权'],
+        companies: ['Synopsys', 'Cadence', 'ARM', 'Siemens EDA', 'RISC-V International', '芯来科技'],
+        metrics: [{ val: '90%+', label: 'EDA市场美国控制' }, { val: '实体清单', label: '中国部分EDA被限' }],
+        risks: [{ name: 'EDA出口管制升级风险', level: 'high' }, { name: 'RISC-V替代ARM进度', level: 'mid' }] },
+      { icon: '🏭', name: '台积电 / 三星代工', sub: 'TSMC N3P · Samsung 3GAA', badge: 'red', key: 'tsmc',
+        desc: '台积电N3P（3nm）：Rubin GPU采用，A17 Pro/M5也竞争产能。N2（2nm，2025年HVM）。三星3nm GAA良率改善中，4nm尚可。英特尔IFS 18A（2025-2026年追赶）。中芯国际N+2触到制裁上限。',
+        upstream: ['ASML EUV（NXE:3800E）', 'High-NA EUV（2nm节点）', 'KLA量检测', '光刻胶（JSR/信越）', '特种气体'],
+        downstream: ['NVIDIA Rubin/Blackwell', 'Apple A系列', 'AMD Zen6', '高通骁龙8Gen4'],
+        companies: ['台积电（TSMC）', '三星Foundry', '英特尔IFS', '中芯国际', '华虹'],
+        metrics: [{ val: 'N3P', label: 'Rubin GPU制程' }, { val: '3.5→13万/月', label: 'CoWoS产能扩张(2024→2026E)' }],
+        risks: [{ name: '台湾地缘政治风险', level: 'high' }, { name: '台积电Arizona产能爬坡慢', level: 'mid' }] },
+      { icon: '🔬', name: 'ASML EUV / 光刻设备', sub: 'EUV · High-NA · 制造设备', badge: 'red', key: 'asml',
+        desc: 'ASML NXE:3800E（EUV）：台积电/三星/英特尔共用，中国大陆完全禁止进口。High-NA EUV（EXE:5000）：2024年首台交付英特尔，用于2nm以下节点，全球仅数台。应用材料/泛林/TEL主导蚀刻与CVD设备。',
+        upstream: ['Zeiss光学元件（德国）', '高纯镀膜材料', '激光光源（Cymer/Gigaphoton）'],
+        downstream: ['台积电/三星先进制程', '英特尔IDM', '（中国大陆被封锁）'],
+        companies: ['ASML（独家EUV）', '应用材料AMAT', '泛林Lam Research', 'TEL东京电子', '北方华创', '中微公司'],
+        metrics: [{ val: '唯一EUV', label: 'ASML全球垄断地位' }, { val: '€4亿/台', label: 'High-NA EUV价格' }],
+        risks: [{ name: '中国大陆被完全封锁', level: 'high' }, { name: 'Zeiss光学核心零件管控', level: 'high' }] },
+    ],
+    upstream: ['台积电晶圆', 'ASML EUV设备', 'HBM4内存', 'CoWoS封装', '特种光刻胶/气体'],
+    downstream: ['云计算AI算力平台', 'AI大模型训练推理', '边缘推理设备'],
+    bottleneck: '⚠️ 三重制裁锁链：ASML EUV（荷兰禁运）+CoWoS产能（台积电锁定）+HBM4（韩系厂商供应紧张）。中国昇腾路线：国产替代受限于无HBM+无EUV，性能差距约2-3代。'
+  },
+  {
+    id: 6,
+    color: '#00ff88',
+    title: '云计算与AI基础平台',
+    en: 'CLOUD COMPUTING & AI PLATFORM',
+    tags: [{ text: 'Rubin实例即将', type: 'new' }, { text: 'MaaS定价革命', type: 'watch' }],
+    overview: 'CoreWeave 2025年IPO，估值$190亿+；B200实例降至$3.79/小时（vs 早期$6+）。Capex全速增长，从"卖GPU小时"→"卖推理token（MaaS）"定价模式。',
+    nodes: [
+      { icon: '☁️', name: 'AWS / Azure / GCP', sub: 'Hyperscaler Cloud · Rubin Ready', badge: 'red', key: 'cloud',
+        desc: 'AWS EC2 P5n（H200集群）；Azure ND GB200 V6（最受欢迎实例，排期数月）；GCP A3 Ultra/A4（GB200）。微软Fairwater超级工厂基于Rubin NVL72。2026年H2三家均将部署Vera Rubin实例。',
+        upstream: ['NVIDIA B200/Rubin GPU', 'AMD MI350', '自研TPU/Trainium', '数据中心基础设施'],
+        downstream: ['AI公司API调用', '企业AI私有化部署', '大模型训练租用'],
+        companies: ['AWS', 'Microsoft Azure', 'Google Cloud', '阿里云', '腾讯云', '华为云', '百度智能云'],
+        metrics: [{ val: '$7250亿', label: '2026E 四大Hyperscaler Capex' }, { val: '$460亿', label: 'Google云合同待执行积压' }],
+        risks: [{ name: 'GPU交付延迟影响承诺', level: 'mid' }, { name: 'Rubin量产节点风险', level: 'mid' }] },
+      { icon: '🚀', name: 'CoreWeave / Lambda', sub: 'AI-native Cloud · GPU Rental', badge: 'green', key: 'coreweave',
+        desc: 'CoreWeave（2025年IPO，$190亿+估值）：NVIDIA最重要算力合作伙伴，首批Rubin交付客户。Lambda B200按需$3.79/小时（2年预付$2.25/小时）。专注AI workload的独立云快速崛起。',
+        upstream: ['NVIDIA优先GPU分配', '数据中心选址（CoreWeave在美国多地）'],
+        downstream: ['AI公司训练集群', '推理API服务', 'OpenAI/Anthropic算力采购'],
+        companies: ['CoreWeave', 'Lambda Labs', 'Crusoe Energy', 'Nebius（Yandex剥离）', 'FluidStack'],
+        metrics: [{ val: '$3.79/hr', label: 'B200按需价' }, { val: '$2.25/hr', label: 'B200三年预付价' }],
+        risks: [{ name: '资金密集型模式', level: 'mid' }, { name: 'GPU采购成本高企', level: 'high' }] },
+      { icon: '⚡', name: 'vLLM / SGLang / TRT-LLM', sub: 'Inference Engine · Serving', badge: 'green', key: 'vllm',
+        desc: 'vLLM（PagedAttention）是开源推理引擎主流；SGLang（并发吞吐优化）；TensorRT-LLM（NVIDIA官方，Blackwell/Rubin最优化）。推理成本$100/M tokens（2022）→$0.5/M tokens以下（2026）。',
+        upstream: ['NVIDIA GPU + CUDA', 'AMD ROCm', '量化模型（GPTQ/AWQ）'],
+        downstream: ['大模型API服务', 'MaaS平台计费', 'Agent推理管道'],
+        companies: ['vLLM（UC Berkeley）', 'Anyscale/Ray', 'NVIDIA（TRT-LLM）', 'Groq（LPU推理）'],
+        metrics: [{ val: '$0.5/M', label: '2026 token成本下限' }, { val: '200x', label: '2022→2026推理成本降幅' }],
+        risks: [{ name: '推理成本快速下降挤压利润', level: 'mid' }, { name: 'KV Cache显存管理复杂度', level: 'low' }] },
+      { icon: '🧩', name: 'PyTorch / JAX / 框架', sub: 'Training Framework · MLOps', badge: 'green', key: 'pytorch',
+        desc: 'PyTorch 2.x绝对主导AI训练；JAX（谷歌TPU生态主力）；PaddlePaddle（百度，国内场景）。Megatron-LM支持万亿参数MoE训练；DeepSpeed ZeRO优化；FSDP（PyTorch内置）。',
+        upstream: ['NVIDIA CUDA生态', 'AMD ROCm', '华为MindSpore'],
+        downstream: ['大模型训练/微调', 'MLOps平台', '模型实验追踪（W&B/MLflow）'],
+        companies: ['Meta（PyTorch）', 'Google（JAX）', 'NVIDIA（Megatron）', 'Microsoft（DeepSpeed）', '百度（PaddlePaddle）'],
+        metrics: [{ val: '>80%', label: 'PyTorch框架市占率' }, { val: 'FSDP', label: 'PyTorch内置分布式训练' }],
+        risks: [{ name: '国内CUDA替代框架不成熟', level: 'high' }, { name: 'MoE训练调试复杂', level: 'mid' }] },
+      { icon: '🗄️', name: '向量数据库 / RAG', sub: 'Vector DB · Agent Memory', badge: 'yellow', key: 'vectordb',
+        desc: 'RAG（检索增强生成）和Agent长记忆的基础设施。Pinecone/Milvus/Weaviate商业化竞争；pgvector企业简易选择；Qdrant快速崛起。NVIDIA Rubin平台BlueField-4加速大规模推理上下文存取。',
+        upstream: ['Embedding模型', '对象存储（S3/MinIO）', 'GPU向量化计算'],
+        downstream: ['企业知识库RAG', 'Agent长期记忆', '多模态检索'],
+        companies: ['Pinecone', 'Milvus（Zilliz）', 'Weaviate', 'Qdrant', 'pgvector（开源）'],
+        metrics: [{ val: '百亿级', label: '向量检索规模' }, { val: '<10ms', label: '目标检索延迟' }],
+        risks: [{ name: '差异化竞争趋同', level: 'mid' }, { name: '被云厂商内置替代', level: 'mid' }] },
+    ],
+    upstream: ['NVIDIA Blackwell/Rubin GPU', '数据中心基础设施', '网络带宽', '存储系统'],
+    downstream: ['AI大模型公司API调用', '企业AI应用', 'Agent平台'],
+    bottleneck: '⚠️ Azure ND GB200 V6实例排期数月；推理成本快速下降倒逼云厂商从"GPU租金"模式转向"token定价"模式，商业模式重构中。'
+  },
+  {
+    id: 7,
+    color: '#ffd700',
+    title: 'AI大模型与应用',
+    en: 'FOUNDATION MODELS & AI APPLICATIONS',
+    tags: [{ text: 'GPT-5.5发布', type: 'new' }, { text: 'DeepSeek V4', type: 'new' }, { text: 'Agent时代', type: 'hot' }],
+    overview: '2026年4月：GPT-5.5、Claude Opus 4.7、DeepSeek V4、Kimi K2.6同周密集发布。推理成本持续下降；中美差距从"一代"缩短至"3-6个月"；Agent era正式到来。',
+    nodes: [
+      { icon: '🤖', name: 'GPT-5.5 / OpenAI', sub: 'OpenAI · 2026年4月最新旗舰', badge: 'red', key: 'gpt55',
+        desc: 'GPT-5.5（2026年4月23日发布）：OpenAI迄今最智能模型。Terminal-Bench 2.0达82.7%，GDPval 84.9%，全面超越GPT-5.4。自主规划/工具调用/自检纠错，无需精细管控。$5/M输入，$30/M输出。OpenAI IPO筹备中，估值$8520亿。',
+        upstream: ['CoreWeave/Azure B200/Rubin集群', '庞大高质量训练数据', 'RLHF/RLAIF对齐'],
+        downstream: ['ChatGPT Plus/Pro/Enterprise用户', 'API开发者生态', 'Codex代码Agent'],
+        companies: ['OpenAI（估值$8520亿，筹备IPO）'],
+        metrics: [{ val: '82.7%', label: 'Terminal-Bench 2.0' }, { val: '$5/$30', label: '输入/输出每M token' }],
+        risks: [{ name: '成本最高，竞品压力', level: 'high' }, { name: 'AGI安全监管不确定性', level: 'high' }] },
+      { icon: '🧬', name: 'Claude Opus 4.7 / Anthropic', sub: 'Anthropic · LMSYS榜前四席', badge: 'red', key: 'claude47',
+        desc: 'Claude Opus 4.7（2026年4月最新），LMSYS竞技场总榜包揽前四席次，SWE-Bench Pro编程测试领跑。Adaptive Thinking推理模式。代码/长文档/金融法律首选。Claude Code已成开发者事实标准之一。',
+        upstream: ['Amazon Bedrock+AWS算力', 'Anthropic Constitutional AI方法论', '安全研究'],
+        downstream: ['Claude.ai订阅用户', 'API企业集成', 'Claude Code开发工具链', 'Cursor底层模型'],
+        companies: ['Anthropic（$850亿估值，Amazon/$40亿+投资）'],
+        metrics: [{ val: 'LMSYS榜前四', label: '竞技场排名' }, { val: '$5/$25', label: '输入/输出每M token' }],
+        risks: [{ name: '商业化节奏慢于OpenAI', level: 'mid' }, { name: '算力依赖AWS', level: 'low' }] },
+      { icon: '💎', name: 'Gemini 3.1 Pro / Google', sub: 'Google DeepMind · 200万Token', badge: 'yellow', key: 'gemini31',
+        desc: 'Gemini 3.1 Pro（2026年旗舰）：200万token上下文，原生多模态（文本/图像/音频/视频/代码），多模态理解全球领先。与Google Workspace深度绑定。$2/M输入，$12/M输出（性价比优于竞品）。',
+        upstream: ['Google Cloud TPU v6 Trillium', 'Google搜索/YouTube海量多模态数据'],
+        downstream: ['Gemini Advanced订阅', 'Google Workspace AI集成', 'GCP企业客户'],
+        companies: ['Google DeepMind'],
+        metrics: [{ val: '200万token', label: '上下文窗口' }, { val: '$2/$12', label: '输入/输出每M token' }],
+        risks: [{ name: '搜索广告业务冲突', level: 'mid' }, { name: '多模态安全挑战', level: 'mid' }] },
+      { icon: '🌊', name: 'DeepSeek V4 / 幻方', sub: '开源 · 万亿参数 · 1M上下文', badge: 'red', key: 'dsv4',
+        desc: 'DeepSeek V4（2026年4月24日开源，与GPT-5.5同日）：V4-Pro 1.6T参数/49B激活，1M上下文，CSA+HCA长上下文方案，Muon优化器，MIT开源。$1.74/M输入（约GPT-5.5的1/6）。OpenRouter上V3.2仍排全球第四。',
+        upstream: ['幻方自建GPU集群（国产昇腾+部分NVIDIA）', '高质量中文+代码数据集'],
+        downstream: ['全球开发者API调用', '企业私有化部署', '国内AI应用生态底座'],
+        companies: ['幻方量化（DeepSeek）'],
+        metrics: [{ val: '1M token', label: 'V4-Pro上下文' }, { val: '$1.74/M', label: '输入token价格' }],
+        risks: [{ name: '出口管制影响商业化', level: 'high' }, { name: '算力受限于制裁', level: 'high' }] },
+      { icon: '🌙', name: 'Kimi K2.6 / Moonshot', sub: '开源 · 万亿MoE · 300子Agent', badge: 'red', key: 'k26',
+        desc: 'Kimi K2.6（2026年4月20日开源）：万亿参数MoE，支持300个子Agent并行，连续编码13小时不中断。上线OpenRouter当日全球调用量第一（297B tokens）。Cursor Composer 2底座（K2.5），MuonClip优化器首创。',
+        upstream: ['国内GPU集群（昇腾+部分NVIDIA）', 'MuonClip优化器（自研）'],
+        downstream: ['OpenRouter全球开发者调用', '企业Agent编程部署', 'Cursor AI编程工具'],
+        companies: ['Moonshot AI（Kimi）'],
+        metrics: [{ val: '300子Agent', label: '并行协同数量' }, { val: '#1 OpenRouter', label: '上线首日调用量排名' }],
+        risks: [{ name: '商业化路径待明确', level: 'mid' }, { name: '算力国产化压力', level: 'high' }] },
+      { icon: '🦙', name: 'Qwen3.6 / Llama 4 / 开源生态', sub: '阿里Qwen · Meta Llama · 开源竞赛', badge: 'yellow', key: 'opensource',
+        desc: 'Qwen3.6-Max（2026年3-4月，1M上下文，全模态）；Llama 4 Scout（Meta，10M超长上下文）；GLM-5.1（智谱，SWE-bench Pro 58.4%）；Mistral Large 3（675B MoE，2025年12月开源）。中美开源差距"3-6个月"。',
+        upstream: ['云厂商算力自用（阿里/Meta）', '大规模高质量预训练数据'],
+        downstream: ['10万+社区微调版本', '企业私有化部署', '边缘推理（量化）', 'AI应用层底座'],
+        companies: ['阿里（Qwen）', 'Meta（Llama）', '智谱（GLM）', 'Mistral AI', '小米（MiMo）', 'MiniMax'],
+        metrics: [{ val: '10万+', label: 'Llama社区微调版本' }, { val: '10M token', label: 'Llama 4 Scout上下文' }],
+        risks: [{ name: '开源安全合规风险', level: 'mid' }, { name: '军事/敏感应用滥用', level: 'high' }] },
+      { icon: '🎬', name: '多模态 / 视频生成', sub: 'Sora · Seedance · Veo3', badge: 'green', key: 'multimodal',
+        desc: 'Seedance 2.0（字节，2026年2月，视频生成行业SOTA，超越Kling和Veo）；Veo 3.1（谷歌，2026年3月）；Sora Video2（OpenAI）；Imagen 4（谷歌图像SOTA）；Qwen-Image 2.0（阿里）。视频生成进入商业落地阶段。',
+        upstream: ['大规模视频/图像训练数据', 'Rubin CPX（专为长视频推理设计）', '扩散模型架构'],
+        downstream: ['影视内容生产', '广告创意制作', 'AI漫剧/短视频平台', 'Runway/Pika等创作工具'],
+        companies: ['字节（Seedance）', 'Google（Veo/Imagen）', 'OpenAI（Sora）', 'Runway', 'Pika', '快手（可灵）'],
+        metrics: [{ val: 'Seedance 2.0', label: '2026视频生成SOTA' }, { val: '15秒', label: '当前主流生成长度' }],
+        risks: [{ name: '版权/深伪立法不确定性', level: 'high' }, { name: '推理成本仍高', level: 'mid' }] },
+      { icon: '🤝', name: 'Agent框架 / 应用层', sub: 'LangChain · AutoGen · Cursor · Claude Code', badge: 'green', key: 'agent',
+        desc: 'Agent时代正式到来：GPT-5.5/Claude Opus 4.7均以自主Agent能力为核心卖点。Cursor（Kimi K2.5底座）、GitHub Copilot（GPT-5.x）、Claude Code是代码Agent三强。LangGraph/AutoGen/OpenHands等框架支撑多Agent协作。',
+        upstream: ['基础大模型API', '工具调用生态（MCP协议）', '向量数据库', 'Code执行沙箱'],
+        downstream: ['软件开发自动化', '企业流程RPA替代', '科学研究加速', 'AI原生应用'],
+        companies: ['Cursor（Anysphere）', 'GitHub（Microsoft）', 'LangChain', 'AutoGen（微软）', 'OpenHands（All Hands AI）'],
+        metrics: [{ val: 'SWE-bench 72.7%', label: 'Claude Sonnet 4.6代码能力' }, { val: 'MCP协议', label: '工具调用标准化进行中' }],
+        risks: [{ name: 'Agent失控/幻觉风险', level: 'high' }, { name: '隐私与数据安全', level: 'high' }] },
+    ],
+    upstream: ['云计算算力（AWS/Azure/GCP/CoreWeave）', '高质量训练数据', 'RLHF/RL对齐工程'],
+    downstream: ['C端订阅用户', 'B端企业API', '垂直行业模型', 'AI原生应用'],
+    bottleneck: '⚠️ 2026年竞争格局：第一梯队（闭源）GPT-5.5 > Claude Opus 4.7 ≈ Gemini 3.1 Pro；第一梯队（开源）DeepSeek V4 ≈ Kimi K2.6 > Qwen 3.6。中美差距从"一代"缩短至"3-6个月"。Agent时代商业化模式尚在摸索。'
+  }
+];
+
+const HEATMAP_DATA = [
+  { label: '能源设备', val: 45, color: '#ff6b35' },
+  { label: '数据中心', val: 35, color: '#ff9f1c' },
+  { label: '光模块', val: 55, color: '#00d4ff' },
+  { label: '光纤光缆', val: 85, color: '#00d4ff' },
+  { label: 'DRAM/HBM', val: 8, color: '#9d4edd' },
+  { label: 'NAND闪存', val: 5, color: '#9d4edd' },
+  { label: 'AI训练芯片', val: 15, color: '#ff3355' },
+  { label: 'EDA工具', val: 5, color: '#ff3355' },
+  { label: '光刻设备', val: 10, color: '#ff3355' },
+  { label: '封装测试', val: 30, color: '#ff3355' },
+  { label: 'AI云平台', val: 40, color: '#00ff88' },
+  { label: 'AI框架', val: 25, color: '#00ff88' },
+  { label: '基础大模型', val: 50, color: '#ffd700' },
+  { label: '开源模型', val: 70, color: '#ffd700' },
+];
+
+// ─── STATE ───
+let activeFilter = 'all';
+let selectedNode = null;
+let searchQuery = '';
+let openLayers = new Set([1,2,3,4,5,6,7]);
+
+// ─── RENDER ───
+function render() {
+  const canvas = document.getElementById('chainCanvas');
+  canvas.innerHTML = '';
+
+  LAYERS.forEach((layer, li) => {
+    const block = document.createElement('div');
+    block.className = 'layer-block';
+    block.style.animationDelay = `${li * 0.06}s`;
+
+    const isOpen = openLayers.has(layer.id);
+    const layerColor = layer.color;
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'layer-header';
+    header.style.borderLeft = `3px solid ${layerColor}`;
+    header.onclick = () => toggleLayer(layer.id);
+
+    header.innerHTML = `
+      <div class="layer-num" style="background:${layerColor}20;border:1px solid ${layerColor}50;color:${layerColor}">L${layer.id}</div>
+      <div class="layer-title-wrap">
+        <span class="layer-title" style="color:${layerColor}">${layer.title}</span>
+        <span class="layer-en">${layer.en}</span>
+      </div>
+      <div class="layer-meta">
+        ${layer.tags.map(t=>`<span class="layer-tag tag-${t.type}">${t.text}</span>`).join('')}
+      </div>
+      <span class="layer-chevron ${isOpen?'open':''}">▶</span>
+    `;
+
+    block.appendChild(header);
+
+    if (isOpen) {
+      const body = document.createElement('div');
+      body.className = 'layer-body';
+      body.style.borderColor = layerColor + '40';
+
+      // Nodes
+      const nodesRow = document.createElement('div');
+      nodesRow.className = 'nodes-row';
+
+      layer.nodes.forEach(node => {
+        const shouldDim = searchQuery && !node.name.includes(searchQuery) && !node.sub.includes(searchQuery);
+        const isHighlighted = searchQuery && (node.name.includes(searchQuery) || node.sub.includes(searchQuery));
+        const isSelected = selectedNode && selectedNode.key === node.key;
+
+        const nodeEl = document.createElement('div');
+        nodeEl.className = `node${isSelected?' selected':''}${isHighlighted?' highlighted':''}${shouldDim?' dimmed':''}`;
+        nodeEl.style.borderColor = isSelected ? layerColor : '';
+        if (isSelected) nodeEl.style.color = layerColor;
+
+        nodeEl.innerHTML = `
+          <span class="node-icon">${node.icon}</span>
+          <div class="node-name">${node.name}</div>
+          <div class="node-sub">${node.sub}</div>
+          <div class="node-badge badge-${node.badge}"></div>
+        `;
+
+        nodeEl.onclick = (e) => {
+          e.stopPropagation();
+          openPanel(node, layer);
+        };
+
+        nodeEl.onmouseenter = (e) => showTooltip(e, node.desc ? node.desc.slice(0,80)+'...' : node.sub);
+        nodeEl.onmouseleave = () => hideTooltip();
+
+        nodesRow.appendChild(nodeEl);
+      });
+
+      body.appendChild(nodesRow);
+
+      // Upstream / Downstream strip
+      const udStrip = document.createElement('div');
+      udStrip.className = 'ud-strip';
+      udStrip.innerHTML = `
+        <div class="ud-col ud-up">
+          <div class="ud-label">▲ 上游依赖</div>
+          <div class="ud-items">${layer.upstream.map(u=>`<span class="ud-item">${u}</span>`).join('')}</div>
+        </div>
+        <div class="ud-divider"></div>
+        <div class="ud-col ud-down">
+          <div class="ud-label">▼ 下游出口</div>
+          <div class="ud-items">${layer.downstream.map(d=>`<span class="ud-item">${d}</span>`).join('')}</div>
+        </div>
+      `;
+      body.appendChild(udStrip);
+
+      // Bottleneck
+      if (layer.bottleneck) {
+        const bn = document.createElement('div');
+        bn.className = 'bottleneck-bar';
+        bn.innerHTML = `<div class="bn-title">⚠ BOTTLENECK ANALYSIS</div>${layer.bottleneck}`;
+        body.appendChild(bn);
+      }
+
+      block.appendChild(body);
+    }
+
+    canvas.appendChild(block);
+
+    // Flow connector (not after last)
+    if (li < LAYERS.length - 1) {
+      const fc = document.createElement('div');
+      fc.className = 'flow-connector';
+      fc.innerHTML = `<div class="flow-line"></div>`;
+      canvas.appendChild(fc);
+    }
+  });
+}
+
+function toggleLayer(id) {
+  if (openLayers.has(id)) openLayers.delete(id);
+  else openLayers.add(id);
+  render();
+}
+
+// ─── PANEL ───
+function openPanel(node, layer) {
+  selectedNode = node;
+  const panel = document.getElementById('detailPanel');
+  const inner = document.getElementById('panelInner');
+  panel.classList.remove('hidden');
+
+  const riskColors = { high: '#ff3355', mid: '#ffd700', low: '#00ff88' };
+  const riskLabels = { high: '🔴 高风险', mid: '🟡 关注', low: '🟢 低风险' };
+
+  inner.innerHTML = `
+    <div style="margin-bottom:16px">
+      <span class="panel-badge" style="background:${layer.color}15;color:${layer.color};border:1px solid ${layer.color}40">L${layer.id} · ${layer.title}</span>
+      <div class="panel-title">${node.icon} ${node.name}</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted);margin-bottom:10px">${node.sub}</div>
+      <div class="panel-desc">${node.desc || ''}</div>
+    </div>
+
+    ${node.metrics ? `
+    <div class="panel-section">
+      <div class="panel-section-title">📊 关键指标</div>
+      <div class="metric-grid">
+        ${node.metrics.map(m=>`
+        <div class="metric-card">
+          <div class="metric-val" style="color:${layer.color}">${m.val}</div>
+          <div class="metric-label">${m.label}</div>
+        </div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    ${node.upstream ? `
+    <div class="panel-section">
+      <div class="panel-section-title" style="color:var(--orange)">▲ 核心上游依赖</div>
+      <div class="panel-chips">${node.upstream.map(u=>`<span class="panel-chip">${u}</span>`).join('')}</div>
+    </div>` : ''}
+
+    ${node.downstream ? `
+    <div class="panel-section">
+      <div class="panel-section-title" style="color:var(--green)">▼ 主要下游客户</div>
+      <div class="panel-chips">${node.downstream.map(d=>`<span class="panel-chip">${d}</span>`).join('')}</div>
+    </div>` : ''}
+
+    ${node.companies ? `
+    <div class="panel-section">
+      <div class="panel-section-title" style="color:var(--cyan)">🏢 代表性企业</div>
+      <div class="panel-chips">${node.companies.map(c=>`<span class="panel-chip highlight">${c}</span>`).join('')}</div>
+    </div>` : ''}
+
+    ${node.risks ? `
+    <div class="panel-section">
+      <div class="panel-section-title" style="color:var(--red)">⚠ 风险评估</div>
+      ${node.risks.map(r=>`
+      <div class="risk-row">
+        <span class="risk-name">${r.name}</span>
+        <span class="risk-level">
+          <span class="risk-dot" style="background:${riskColors[r.level]}"></span>
+          ${riskLabels[r.level]}
+        </span>
+      </div>`).join('')}
+    </div>` : ''}
+
+    <div style="height:40px"></div>
+  `;
+
+  render();
+}
+
+function closePanel() {
+  selectedNode = null;
+  document.getElementById('detailPanel').classList.add('hidden');
+  render();
+}
+
+// ─── FILTERS ───
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  // For now filters update visual cue; can extend to filter node visibility
+  if (f === 'hotspot') {
+    searchQuery = '';
+    // highlight nodes with red badge
+  }
+  render();
+}
+
+function handleSearch(val) {
+  searchQuery = val.trim();
+  render();
+}
+
+// ─── TOOLTIP ───
+function showTooltip(e, text) {
+  const tt = document.getElementById('tooltip');
+  tt.textContent = text;
+  tt.classList.add('visible');
+  moveTip(e);
+}
+
+function hideTooltip() {
+  document.getElementById('tooltip').classList.remove('visible');
+}
+
+document.addEventListener('mousemove', (e) => {
+  const tt = document.getElementById('tooltip');
+  if (tt.classList.contains('visible')) moveTip(e);
+});
+
+function moveTip(e) {
+  const tt = document.getElementById('tooltip');
+  tt.style.left = (e.clientX + 14) + 'px';
+  tt.style.top = (e.clientY - 8) + 'px';
+}
+
+// ─── HEATMAP ───
+function renderHeatmap() {
+  const grid = document.getElementById('heatmapGrid');
+  grid.innerHTML = '';
+  HEATMAP_DATA.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'hm-item';
+    const pct = item.val;
+    const barColor = pct < 20 ? '#ff3355' : pct < 50 ? '#ffd700' : '#00ff88';
+    el.innerHTML = `
+      <div class="hm-val" style="color:${barColor}">${pct}%</div>
+      <div class="hm-bar-wrap">
+        <div class="hm-bar" style="width:0%;background:${barColor}" data-target="${pct}"></div>
+      </div>
+      <div class="hm-label">${item.label}</div>
+    `;
+    grid.appendChild(el);
+  });
+
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.hm-bar').forEach(bar => {
+      bar.style.width = bar.dataset.target + '%';
+    });
+  }, 300);
+}
+
+// ─── INIT ───
+render();
+renderHeatmap();
+</script>
+</body>
+</html>

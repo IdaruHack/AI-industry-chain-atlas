@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产业链深度图谱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="detail-header">
+        <div class="detail-header-left">
+          <a href="index.html" class="back-link">&#8592; 返回首页</a>
+          <div>
+            <div class="header-badge" id="detailBadge">// NODE :: LOADING...</div>
+            <div class="header-title" id="detailTitle">产业链详情 <span>图谱</span></div>
+            <div class="header-subtitle mono" id="detailSubtitle">LOADING GRAPH...</div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="ghost-btn" id="fitBtn">适应屏幕</button>
+          <button class="ghost-btn" id="resetBtn">重置</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="detailRoot"></main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="data-l1.js"></script>
+  <script src="data-l2.js"></script>
+  <script src="data-l3.js"></script>
+  <script src="detail.js"></script>
+</body>
+</html>

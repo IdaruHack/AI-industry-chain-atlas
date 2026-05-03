@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 产业链战略图谱 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- STICKY HEADER -->
+    <header class="header">
+      <div class="header-top">
+        <div class="header-brand">
+          <div class="header-logo">📊</div>
+          <div>
+            <h1 class="header-title">AI 产业链 <span>战略图谱</span></h1>
+            <p class="header-badge">Intelligence Atlas 2026</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <input id="searchInput" class="search-input" type="text" placeholder="搜索节点、技术、企业..." autocomplete="off">
+          </div>
+          <div class="live-badge">
+            <span class="live-dot"></span>
+            LIVE ECOSYSTEM
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <!-- HERO -->
+      <section class="hero">
+        <h2 class="hero-eyebrow">Industrial Architecture</h2>
+        <h3 class="hero-title">从底层资源到逻辑智能的递进关系</h3>
+        <p class="hero-desc">全产业链共 7 级演进。点击任一节点，在页面底部查看深度工程解析与供应图谱。</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-val">7</div>
+            <div class="hero-stat-label">产业层级</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val hero-stat-val--green">40+</div>
+            <div class="hero-stat-label">首页节点</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val hero-stat-val--orange">4</div>
+            <div class="hero-stat-label">已深挖图谱</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <span class="ctrl-label">视图筛选</span>
+        <button class="filter-btn active" data-filter="all">全产业链</button>
+        <button class="filter-btn" data-filter="hot">瓶颈热点</button>
+        <button class="filter-btn" data-filter="deep">已完成深挖</button>
+      </div>
+
+      <!-- CHAIN CANVAS -->
+      <main id="chainCanvas" class="chain-canvas"></main>
+
+      <!-- ANALYSIS PANEL (shown when node clicked) -->
+      <section id="analysisPanel" class="analysis-panel" style="display:none">
+        <!-- app.js will populate this -->
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span>📊</span>
+          <span>AI INDUSTRY <strong>ATLAS</strong></span>
+        </div>
+        <p>&copy; 2026 Strategic Intelligence Mapping System</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="data-l1.js"></script>
+  <script src="data-l2.js"></script>
+  <script src="data-l3.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

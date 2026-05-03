@@ -1,0 +1,7 @@
+.claude/
+.cc-connect/
+tools/
+Gemini/
+settings.local.json
+node_modules/
+*.output
